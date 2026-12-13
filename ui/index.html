@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8"/>
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://suzukurai.github.io; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; img-src 'self' data: https: https://minotar.net; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https:;">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://suzukurai.github.io; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; img-src 'self' data: https: https://minotar.net https://mc-heads.net; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https: http://ipc.localhost; frame-src https://suzukurai.github.io">
     <title>Kurai Launcher</title>
     <link rel="icon" type="image/x-icon" href="./media/KuraiLauncher.ico">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
@@ -330,7 +330,7 @@
 
         <div class="viewport">
             
-            <webview class="devlog-container" src="https://suzukurai.github.io/KuraiLauncher/devlog/"></webview>
+            <iframe class="devlog-container" src="https://suzukurai.github.io/KuraiLauncher/devlog/" title="Devlog"></iframe>
 
             <div class="launch-dock">
                 <div class="status-container">
@@ -551,7 +551,47 @@
     </div>
 
     <script>
-        const { ipcRenderer } = require('electron');
+        // ---------- Puente Electron IPC -> Tauri (window.__TAURI__) ----------
+        // Se mantiene la misma API (ipcRenderer.send/invoke/on) que usaba el
+        // frontend, pero ahora cada canal es un comando Tauri en Rust.
+        const __TAURI__ = window.__TAURI__;
+        const SEND_ARGS = {
+            'save-profile': (a) => ({ profile: a }),
+            'delete-profile': (a) => ({ id: a }),
+            'select-profile': (a) => ({ id: a }),
+            'save-settings': (a) => ({ settings: a }),
+            'save-account': (a) => ({ username: a }),
+            'select-account': (a) => ({ username: a }),
+            'delete-account': (a) => ({ username: (a && typeof a === 'object') ? a.username : a }),
+            'open-external-console': () => ({}),
+            'open-url': (a) => ({ url: a }),
+            'launch-game': (a) => ({ skinBase64: (a && a.length > 0) ? a : null }),
+        };
+        function tauriCommand(channel) { return channel.replace(/-/g, '_'); }
+        const ipcRenderer = {
+            invoke: (channel, arg) => __TAURI__.core.invoke(tauriCommand(channel), arg || {}),
+            send: (channel, arg) => {
+                const mapper = SEND_ARGS[channel];
+                const args = mapper ? mapper(arg) : (arg || {});
+                __TAURI__.core.invoke(tauriCommand(channel), args).catch((e) => console.error('[Tauri]', channel, e));
+            },
+            on: (channel, cb) => { __TAURI__.event.listen(channel, (e) => cb(null, e.payload)); },
+        };
+        window.ipcRenderer = ipcRenderer;
+
+        // Enlaces sociales: abrir siempre en el navegador del sistema.
+        document.addEventListener('DOMContentLoaded', () => {
+            const wrapper = document.getElementById('social-links-menu');
+            if (wrapper) {
+                wrapper.addEventListener('click', (e) => {
+                    const anchor = e.target.closest('a');
+                    if (anchor) {
+                        e.preventDefault();
+                        ipcRenderer.send('open-url', anchor.href);
+                    }
+                });
+            }
+        });
 
         let rawMojangVersions = []; 
         let currentProfilesCache = [];
@@ -804,8 +844,8 @@
                 launcherBehavior: behavior,
                 jvmArgs: jvmArgs,
                 saveLogs: saveLogs,
-                updateChannel: updateChannel,
-                snowEffect: snowEffectEnabled
+                updateChannel: document.getElementById('global-update-channel').value,
+                snowEffect: document.getElementById('global-snow-effect').checked
             });
             
             togglePanel('panel-settings', false);
@@ -1018,7 +1058,7 @@
             }
             
             // Activa o desactiva el botón de jugar según si hay cuentas seleccionadas
-            const btnLaunch = document.getElementById('btn-launch');
+            const btnLaunch = document.getElementById('launch-btn');
             if (btnLaunch) btnLaunch.disabled = !data.selectedAccount;
 
             // ==========================================

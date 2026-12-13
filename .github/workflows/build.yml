@@ -1,63 +1,61 @@
 name: Build and Release KuraiLauncher
 
 on:
-  workflow_dispatch: # <-- Esto habilita el botón "Run workflow" en la pestaña Actions de GitHub
+  workflow_dispatch:
 
 jobs:
   build:
-    name: Build and Release
+    name: Build and Release (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
-
+    # Sin esto, el GITHUB_TOKEN puede no tener permiso para crear la release (403)
+    permissions:
+      contents: write
     strategy:
+      fail-fast: false
       matrix:
-        os: [windows-latest, macos-latest, ubuntu-latest]
+        include:
+          - os: windows-latest
+            args: ''
+          - os: macos-latest
+            args: '--target universal-apple-darwin'
+          - os: ubuntu-latest
+            args: ''
 
     steps:
-      # 1. Obtener el código del repositorio
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      # 2. Configurar Node.js
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      # El binario universal de macOS necesita ambos targets de Apple instalados
+      - name: Add macOS targets
+        if: matrix.os == 'macos-latest'
+        run: rustup target add x86_64-apple-darwin aarch64-apple-darwin
+
+      - name: Cache Rust build
+        uses: Swatinem/rust-cache@v2
         with:
-          node-version: 18
+          workspaces: src-tauri
 
-      # 3. Instalar dependencias del proyecto
-      - name: Install dependencies
-        run: npm install
-
-      # 4. Sincronizar version.json con package.json usando tu script
-      - name: Sync versions
-        run: node sync-version.js
-
-      # 5. Leer la versión resultante de package.json para usarla en la Release (Forzando Bash)
-      - name: Read version from package.json
-        id: get_version
-        shell: bash
+      # Dependencias del sistema para compilar en Linux (WebKitGTK + xdo para portapapeles)
+      - name: Install Linux dependencies
+        if: matrix.os == 'ubuntu-latest'
         run: |
-          VERSION=$(node -p "require('./package.json').version")
-          echo "VERSION=$VERSION" >> $GITHUB_OUTPUT
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libgtk-3-dev libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev
 
-      # 6. Compilar el launcher con electron-builder
-      - name: Build application
-        run: npm run build
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-      # 7. Crear la Release y subir los binarios generados a GitHub Releases
-      - name: Create Release
-        uses: softprops/action-gh-release@v1
-        with:
-          tag_name: v${{ steps.get_version.outputs.VERSION }}
-          name: KuraiLauncher v${{ steps.get_version.outputs.VERSION }}
-          generate_release_notes: true
-          draft: false
-          prerelease: false
-          files: |
-            dist/*.exe
-            dist/*.dmg
-            dist/*.AppImage
-            dist/*.deb
+      - name: Build and release with Tauri Action
+        uses: tauri-apps/tauri-action@v0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # En runners sin FUSE, linuxdeploy debe ejecutarse extraido en vez de montado
+          APPIMAGE_EXTRACT_AND_RUN: ${{ matrix.os == 'ubuntu-latest' && '1' || '' }}
+        with:
+          tagName: v__VERSION__
+          releaseName: 'KuraiLauncher v__VERSION__'
+          releaseBody: 'Kurai Launcher (Rust + Tauri). Descarga el instalador de tu sistema.'
+          releaseDraft: false
+          prerelease: false
+          args: ${{ matrix.args }}
+          includeUpdaterJson: false

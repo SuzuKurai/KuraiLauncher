@@ -1,0 +1,52 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "KuraiLauncher",
+  "version": "1.0.2",
+  "identifier": "com.suzukurai.kurailauncher",
+  "build": {
+    "frontendDist": "../ui"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "security": {
+      "csp": null
+    },
+    "windows": [
+      {
+        "label": "main",
+        "title": "Kurai Launcher",
+        "url": "index.html",
+        "width": 1150,
+        "height": 720,
+        "minWidth": 950,
+        "minHeight": 600,
+        "resizable": true
+      },
+      {
+        "label": "console",
+        "title": "Consola de Depuración - Kurai Launcher",
+        "url": "console.html",
+        "width": 750,
+        "height": 480,
+        "minWidth": 500,
+        "minHeight": 300,
+        "visible": false,
+        "backgroundColor": "#0a0a0f"
+      }
+    ]
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis", "appimage", "deb", "dmg"],
+    "icon": [
+      "../ui/media/KuraiLauncher.ico",
+      "../ui/media/KuraiLauncher.png"
+    ],
+    "windows": {
+      "nsis": {
+        "installerIcon": "../ui/media/KuraiLauncher.ico",
+        "installMode": "currentUser"
+      }
+    }
+  }
+}

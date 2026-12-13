@@ -1,10 +1,12 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Preguntas frecuentes de Kurai Launcher: instalacion, Java, cuentas premium y soporte.">
+    <link rel="icon" type="image/x-icon" href="../media/KuraiLauncher.ico">
     <title>Kurai Launcher - FAQ</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="../style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
@@ -12,15 +14,15 @@
     <!-- BARRA DE NAVEGACIÓN -->
     <nav class="navbar" style="background-color: var(--bg-sidebar); border-bottom: 1px solid #2a2a38; padding: 12px 30px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 1000;">
         <div class="nav-brand" style="display: flex; align-items: center; font-weight: 800; font-size: 1.5rem; letter-spacing: 1px; color: var(--text-main);">
-            <img src="https://raw.githubusercontent.com/SuzuKurai/KuraiLauncher/refs/heads/main/media/KuraiLauncher.png" alt="Kurai Launcher" style="height: 1.6em; width: auto; margin-right: 12px; vertical-align: middle;">
+            <img src="../media/KuraiLauncher.png" alt="Kurai Launcher" style="height: 1.6em; width: auto; margin-right: 12px; vertical-align: middle;">
             KURAI LAUNCHER
         </div>
         <div class="nav-links" style="display: flex; gap: 20px; align-items: center;">
-            <a href="../KuraiLauncher/" style="color: var(--text-muted); text-decoration: none; font-size: 0.95rem; font-weight: 600;"><i class="fa-solid fa-house"></i> Inicio</a>
-            <a href="../KuraiLauncher/download/" style="color: var(--text-muted); text-decoration: none; font-size: 0.95rem; font-weight: 600;"><i class="fa-solid fa-download"></i> Descargas</a>
-            <a href="../KuraiLauncher/devlog/" style="color: var(--text-muted); text-decoration: none; font-size: 0.95rem; font-weight: 600; transition: color 0.2s;"><i class="fa-solid fa-code-branch"></i> Devlog</a>
-            <a href="../KuraiLauncher/faq" style="color: var(--text-main); text-decoration: none; font-size: 0.95rem; font-weight: 600; transition: color 0.2s;"><i class="fa-solid fa-circle-question"></i> FAQ</a>
-            <a href="../KuraiLauncher/privacy" style="color: var(--text-muted); text-decoration: none; font-size: 0.95rem; font-weight: 600; transition: color 0.2s;"><i class="fa-solid fa-shield-alt"></i> Política de Privacidad</a>
+            <a href="../" style="color: var(--text-muted); text-decoration: none; font-size: 0.95rem; font-weight: 600;"><i class="fa-solid fa-house"></i> Inicio</a>
+            <a href="../download/" style="color: var(--text-muted); text-decoration: none; font-size: 0.95rem; font-weight: 600;"><i class="fa-solid fa-download"></i> Descargas</a>
+            <a href="../devlog/" style="color: var(--text-muted); text-decoration: none; font-size: 0.95rem; font-weight: 600; transition: color 0.2s;"><i class="fa-solid fa-code-branch"></i> Devlog</a>
+            <a href="../faq/" style="color: var(--text-main); text-decoration: none; font-size: 0.95rem; font-weight: 600; transition: color 0.2s;"><i class="fa-solid fa-circle-question"></i> FAQ</a>
+            <a href="../privacy/" style="color: var(--text-muted); text-decoration: none; font-size: 0.95rem; font-weight: 600; transition: color 0.2s;"><i class="fa-solid fa-shield-alt"></i> Política de Privacidad</a>
             <a href="https://github.com/SuzuKurai/KuraiLauncher" target="_blank" style="color: var(--text-muted); text-decoration: none; font-size: 0.95rem; font-weight: 600; transition: color 0.2s;"><i class="fa-brands fa-github"></i> GitHub</a>
         </div>
     </nav>
@@ -47,21 +49,24 @@
         
         <h2>1. Descarga y Seguridad</h2>
         <h3>¿Por qué mi antivirus (Windows Defender) detecta Kurai Launcher como virus o troyano?</h3>
-        <p>Esto ocurre debido a un <strong>falso positivo</strong> muy común en aplicaciones desarrolladas con Electron y Node.js. Como el instalador empaqueta scripts y herramientas de automatización sin un certificado comercial de pago, los análisis heurísticos de los antivirus a veces lo confunden con software sospechoso. Puedes estar tranquilo: el código es 100% seguro y de código abierto en nuestro repositorio oficial de GitHub.</p>
+        <p>Esto ocurre debido a un <strong>falso positivo</strong> muy común en aplicaciones sin firma digital: el instalador no lleva un certificado comercial de pago, así que los análisis heurísticos de los antivirus a veces lo confunden con software sospechoso. Puedes estar tranquilo: el código es 100% seguro y de código abierto en nuestro repositorio oficial de GitHub.</p>
 
         <h3>¿Cómo puedo evitar que el navegador o Windows bloqueen la descarga?</h3>
         <p>Si Windows SmartScreen bloquea el archivo, haz clic en <strong>"Más información"</strong> y luego en <strong>"Ejecutar de todas formas"</strong>. A medida que más usuarios descarguen la aplicación de forma legítima, la reputación del archivo aumentará y estas advertencias desaparecerán automáticamente.</p>
 
         <h2>2. Instalación y Uso</h2>
         <h3>¿Necesito tener Java instalado en mi ordenador?</h3>
-        <p><strong>Si.</strong> Kurai Launcher te pedirá que tengas Java instalado para poder iniciar de forma correcta. Ofrece diferentes opciones de instalación.</p>
+        <p><strong>Sí.</strong> Kurai Launcher detecta automáticamente un <strong>Java 21 o superior</strong> (JDK de Eclipse Adoptium, Oracle, Amazon Corretto, Microsoft… o el definido en <code>JAVA_HOME</code>) y te avisará en pantalla si no lo encuentra. Para las versiones más recientes de Minecraft (26.x) se recomienda <strong>Java 25</strong>.</p>
+
+        <h3>El juego falla con «Failed to locate library: lwjgl.dll». ¿Qué hago?</h3>
+        <p>Actualiza a la última versión de Kurai Launcher y vuelve a pulsar Jugar: las librerías nativas se re-extraen solas en el formato correcto para cada versión de Minecraft. Si el error persiste, borra la carpeta <code>versions/&lt;tu versión&gt;/&lt;tu versión&gt;-natives</code> dentro de tu carpeta de Minecraft y lanza de nuevo.</p>
 
         <h3>¿Cómo puedo solucionar problemas de rendimiento o tirones (lag) en el juego?</h3>
         <p>Dentro de la configuración de instancias de Kurai Launcher, puedes ajustar la cantidad de memoria RAM asignada. Te recomendamos asignar al menos 2 GB o 4 GB dependiendo de los mods que utilices, asegurándote de no sobrepasar la memoria total disponible en tu PC.</p>
 
         <h2>3. Cuentas</h2>
         <h3>¿Es seguro iniciar sesión en mi cuenta de Microsoft / Minecraft?</h3>
-        <p>Sí. El launcher utiliza flujos de autenticación oficiales y seguros a través de librerías dedicadas (msmc y xboxlive-auth). Kurai Launcher nunca almacena tus contraseñas personales; únicamente maneja los tokens de sesión oficiales proporcionados por los servidores de autenticación de Microsoft.</p>
+        <p>Sí. El launcher inicia sesión con tu cuenta Microsoft mediante el flujo oficial de código de dispositivo (Microsoft → Xbox Live → perfil de Minecraft), implementado en Rust. Kurai Launcher nunca almacena tus contraseñas personales; únicamente guarda los tokens de sesión para poder renovarlos cuando caduquen.</p>
 
         <h2>4. Soporte y Contacto</h2>
         <h3>¿Qué hago si sigo experimentando un error o un fallo técnico?</h3>
@@ -75,6 +80,10 @@
 </main>
 
 <footer class="changelog-footer">
-    <p>&copy; 2026 Kurai Launcher. Desarrollado con tecnología Electron.</p>
+    <p>&copy; 2026 Kurai Launcher. Desarrollado con Rust + Tauri.</p>
 </footer>
+
+    <script src="../script.js"></script>
+</body>
+</html>
 

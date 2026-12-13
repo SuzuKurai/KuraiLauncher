@@ -102,10 +102,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // Buscador inteligente de instaladores dentro de tus Assets de GitHub
         // Si no encuentra los archivos específicos listados, redirigirá a la release general de GitHub
         const setupAsset = release.assets.find(asset => asset.name.toLowerCase().includes('setup'));
-        const portableAsset = release.assets.find(asset => asset.name.toLowerCase().includes('portable'));
-
         const setupUrl = setupAsset ? setupAsset.browser_download_url : release.html_url;
-        const portableUrl = portableAsset ? portableAsset.browser_download_url : release.html_url;
 
         heroContainer.innerHTML = `
             <div class="hero-download-card">
@@ -117,14 +114,12 @@ document.addEventListener('DOMContentLoaded', () => {
                     <div class="hero-specs">
                         <span><i class="fa-solid fa-calendar-days"></i> Publicado: <strong>${fecha}</strong></span>
                         <span><i class="fa-solid fa-code-branch"></i> Versión: <strong>${release.tag_name}</strong></span>
+                        <span><i class="fa-solid fa-microchip"></i> Entorno: <strong>Rust + Tauri</strong></span>
                     </div>
                 </div>
                 <div class="hero-action-zone">
                     <a href="${setupUrl}" class="btn-download-action available" style="margin-top:0;">
                         <i class="fa-solid fa-download"></i> <span>Descargar (.exe)</span>
-                    </a>
-                    <a href="${portableUrl}" class="btn-download-action" style="margin-top:0; background: #252532; color: var(--text-main); border: 1px solid #3d3d52;">
-                        <i class="fa-solid fa-box-archive"></i> Versión Portable
                     </a>
                     <a href="${release.html_url}" target="_blank" class="btn-download-action" style="margin-top:0; background:transparent; border-color:#444; color: var(--text-main);">
                         <i class="fa-solid fa-up-right-from-square"></i> Ver en GitHub
@@ -148,9 +143,22 @@ document.addEventListener('DOMContentLoaded', () => {
                 day: 'numeric', month: 'long', year: 'numeric'
             });
 
-            // Enlaces directos a los archivos compilados
-            const setupAsset = release.assets.find(asset => asset.name.toLowerCase().includes('setup'));
-            const setupUrl = setupAsset ? setupAsset.browser_download_url : release.html_url;
+            // Enlaces directos a los archivos compilados, uno por plataforma
+            // segun los assets reales de la release (Windows .exe, macOS .dmg, Linux .AppImage/.deb)
+            const assetLinks = (release.assets || [])
+                .filter(asset => /\.(exe|dmg|appimage|deb)$/i.test(asset.name) || asset.name.toLowerCase().includes('setup'))
+                .map(asset => {
+                    const n = asset.name.toLowerCase();
+                    const label = (n.includes('setup') || n.endsWith('.exe'))
+                        ? '<i class="fa-brands fa-windows"></i> Windows'
+                        : n.endsWith('.dmg')
+                            ? '<i class="fa-brands fa-apple"></i> macOS'
+                            : '<i class="fa-brands fa-linux"></i> Linux';
+                    return '<a href="' + asset.browser_download_url + '" class="dl-inline-link">' + label + '</a>';
+                })
+                .join('');
+            const descargaCell = assetLinks ||
+                '<a href="' + release.html_url + '" target="_blank" class="dl-inline-link"><i class="fa-solid fa-cube"></i> Obtener en GitHub</a>';
 
             tableBody.innerHTML += `
                 <tr class="version-row ${claseTipo}">
@@ -159,7 +167,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     <td>${fecha}</td>
                     <td>
                         <div class="dl-group">
-                            <a href="${setupUrl}" class="dl-inline-link"><i class="fa-solid fa-cube"></i> Obtener archivo</a>
+                            ${descargaCell}
                             <a href="${release.html_url}" target="_blank" class="dl-inline-link" style="background:transparent; border-color:#444;"><i class="fa-solid fa-up-right-from-square"></i> Ver en GitHub</a>
                         </div>
                     </td>

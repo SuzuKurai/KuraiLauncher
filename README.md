@@ -1,27 +1,31 @@
 # 🦇 Kurai Launcher
-¡Bienvenido a **Kurai Launcher**! Un lanzador de aplicaciones de código abierto diseñado para ser ultra-rápido, altamente personalizable y con una estética minimalista y elegante. Optimiza tu flujo de trabajo y transforma la forma en que interactúas con tu escritorio.
+Lanzador de Minecraft **reescrito en Rust** con [Tauri](https://tauri.app): sin Electron, sin Node y sin Chromium embebido. La interfaz web se renderiza con el WebView del sistema (WebView2 en Windows), por lo que el ejecutable pesa pocos MB y consume una fracción de la RAM de la versión anterior.
 
-## 💎 Características principales
-*   **Rendimiento Ligero:** Diseñado desde cero para consumir el mínimo de recursos del sistema.
-*   **Jugabilidad no premium:** Podrás jugar en No Premium, con futuro soporte para Minecraft Premium.
-*   **Privacidad por Defecto:** No recopilamos tus datos de uso. Todo se procesa de manera local.
-*   **Código abierto:** Revisa en cualquier momento el código que estás ejecutando entrando en este repositorio.
+## 💎 Características
+*   **Ligero y rápido:** un solo binario Rust con LTO; el motor de descarga verifica los archivos por SHA-1 en paralelo y en los siguientes arranques apenas toca la red.
+*   **Cuentas premium y no premium:** login con Microsoft (device code → Xbox Live → perfil de Minecraft, sin guardar contraseñas) y cuentas offline con UUID estilo Mojang. Las skins locales funcionan vía CustomSkinLoader.
+*   **Perfiles compatibles:** lee y escribe el mismo `profiles.json` de la versión Electron (`%APPDATA%/.minecraft/.KuraiLauncher/`), así que tus instancias y ajustes se conservan al actualizar.
+*   **Privacidad por defecto:** no se recopilan datos de uso; todo se procesa en local.
+*   **Código abierto.**
 
-## 🛠️ Cómo compilar tu propia Build
+## 🛠️ Compilar tu propia build
+Prerrequisitos: [Rust](https://www.rust-lang.org/tools/install) (stable), el CLI de Tauri y, en Windows, el runtime de WebView2 (ya viene con Windows 10/11) y las Build Tools de Visual Studio.
 
-Si quieres clonar el repositorio y generar el ejecutable de tu propio launcher en tu ordenador, sigue estos pasos:
-
-### Prerrequisitos
-Asegúrate de tener instalado en tu sistema:
-- **Node.js** (versión LTS recomendada, incluye npm).
-- **Git**.
-
-### 1. Clonar el repositorio
-Abre tu terminal y clona el proyecto:
 ```bash
 git clone https://github.com/SuzuKurai/KuraiLauncher.git
-cd tu-repositorio
+cd KuraiLauncher
+
+# Desarrollo
+cargo install tauri-cli --version "^2"
+cargo tauri dev
+
+# Build release (instalador NSIS en Windows)
+cargo tauri build
 ```
 
-## 📞 Contacto y Soporte
-Si tienes dudas, sugerencias o encontraste algún error, puedes contactarnos a través de nuestro [Discord](https://discord.gg/vzRnW6SWMv)
+Sin el CLI también puedes compilar solo el binario con `cargo build --release --manifest-path src-tauri/Cargo.toml`.
+
+> La versión se define en `src-tauri/Cargo.toml` (y coincide con `tauri.conf.json`).
+
+## 📞 Contacto y soporte
+[Discord](https://discord.gg/vzRnW6SWMv)

@@ -1,0 +1,40 @@
+[package]
+name = "kurai-launcher"
+version = "1.0.2"
+description = "Kurai Launcher — lanzador de Minecraft ligero (Rust + Tauri)"
+authors = ["SuzuKurai"]
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["full"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls", "stream"] }
+futures-util = "0.3"
+sha1 = "0.10"
+md5 = "0.7"
+hex = "0.4"
+base64 = "0.22"
+zip = { version = "2", features = ["deflate"] }
+regex = "1"
+dirs = "5"
+open = "5"
+sysinfo = { version = "0.30", default-features = false }
+discord-rich-presence = "0.2"
+anyhow = "1"
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+
+# Binario único y pequeño: LTO completo, un solo codegen-unit, símbolos eliminados.
+# Frente a Electron (~150 MB con Chromium) esto produce un ejecutable de pocos MB
+# usando el WebView2 ya presente en Windows.
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+strip = "symbols"
+panic = "abort"
+debug = 0

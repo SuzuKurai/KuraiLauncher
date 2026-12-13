@@ -1,8 +1,10 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Kurai Launcher: launcher de Minecraft ligero en Rust + Tauri. Descarga gratuita para Windows, macOS y Linux.">
+    <link rel="icon" type="image/x-icon" href="media/KuraiLauncher.ico">
     <title>Kurai Launcher - Inicio</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -12,15 +14,15 @@
     <!-- BARRA DE NAVEGACIÓN -->
     <nav class="navbar" style="background-color: var(--bg-sidebar); border-bottom: 1px solid #2a2a38; padding: 12px 30px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 1000;">
         <div class="nav-brand" style="display: flex; align-items: center; font-weight: 800; font-size: 1.5rem; letter-spacing: 1px; color: var(--text-main);">
-            <img src="https://raw.githubusercontent.com/SuzuKurai/KuraiLauncher/refs/heads/main/media/KuraiLauncher.png" alt="Kurai Launcher" style="height: 1.6em; width: auto; margin-right: 12px; vertical-align: middle;">
+            <img src="media/KuraiLauncher.png" alt="Kurai Launcher" style="height: 1.6em; width: auto; margin-right: 12px; vertical-align: middle;">
             KURAI LAUNCHER
         </div>
         <div class="nav-links" style="display: flex; gap: 20px; align-items: center;">
-            <a href="../KuraiLauncher/" style="color: var(--text-main); text-decoration: none; font-size: 0.95rem; font-weight: 600;"><i class="fa-solid fa-house"></i> Inicio</a>
-            <a href="../KuraiLauncher/download/" style="color: var(--text-muted); text-decoration: none; font-size: 0.95rem; font-weight: 600;"><i class="fa-solid fa-download"></i> Descargas</a>
-            <a href="../KuraiLauncher/devlog/" style="color: var(--text-muted); text-decoration: none; font-size: 0.95rem; font-weight: 600; transition: color 0.2s;"><i class="fa-solid fa-code-branch"></i> Devlog</a>
-            <a href="../KuraiLauncher/faq" style="color: var(--text-muted); text-decoration: none; font-size: 0.95rem; font-weight: 600; transition: color 0.2s;"><i class="fa-solid fa-circle-question"></i> FAQ</a>
-            <a href="../KuraiLauncher/privacy" style="color: var(--text-muted); text-decoration: none; font-size: 0.95rem; font-weight: 600; transition: color 0.2s;"><i class="fa-solid fa-shield-alt"></i> Política de Privacidad</a>
+            <a href="./" style="color: var(--text-main); text-decoration: none; font-size: 0.95rem; font-weight: 600;"><i class="fa-solid fa-house"></i> Inicio</a>
+            <a href="./download/" style="color: var(--text-muted); text-decoration: none; font-size: 0.95rem; font-weight: 600;"><i class="fa-solid fa-download"></i> Descargas</a>
+            <a href="./devlog/" style="color: var(--text-muted); text-decoration: none; font-size: 0.95rem; font-weight: 600; transition: color 0.2s;"><i class="fa-solid fa-code-branch"></i> Devlog</a>
+            <a href="./faq/" style="color: var(--text-muted); text-decoration: none; font-size: 0.95rem; font-weight: 600; transition: color 0.2s;"><i class="fa-solid fa-circle-question"></i> FAQ</a>
+            <a href="./privacy/" style="color: var(--text-muted); text-decoration: none; font-size: 0.95rem; font-weight: 600; transition: color 0.2s;"><i class="fa-solid fa-shield-alt"></i> Política de Privacidad</a>
             <a href="https://github.com/SuzuKurai/KuraiLauncher" target="_blank" style="color: var(--text-muted); text-decoration: none; font-size: 0.95rem; font-weight: 600; transition: color 0.2s;"><i class="fa-brands fa-github"></i> GitHub</a>
         </div>
     </nav>
@@ -53,7 +55,7 @@
             <div class="version-content">
                 <h2>¿Qué es Kurai Launcher?</h2>
                 <p class="version-summary" style="margin-bottom: 0;">
-                    <strong>Kurai Launcher</strong> es un gestor de Minecraft creado por <strong>Suzu Kurai</strong>, diseñado para ofrecer una experiencia limpia y libre de complicaciones. El objetivo es ofrecer un entorno cómodo capaz de gestionar tus instancias, optimizar el rendimiento del juego y facilitar el acceso a tus partidas bajo una interfaz moderna.
+                    <strong>Kurai Launcher</strong> es un gestor de Minecraft creado por <strong>Suzu Kurai</strong>, reescrito en <strong>Rust</strong> con <strong>Tauri</strong>: un único binario ligero (instalador de ~3 MB, sin Electron ni Node) diseñado para ofrecer una experiencia limpia y libre de complicaciones. El objetivo es ofrecer un entorno cómodo capaz de gestionar tus instancias, optimizar el rendimiento del juego y facilitar el acceso a tus partidas bajo una interfaz moderna.
                 </p>
             </div>
         </section>
@@ -70,8 +72,8 @@
                 <p>Detección automática de memoria RAM y configuración personalizada para que el juego corra sin tirones.</p>
             </div>
             <div class="version-block feature-card">
-                <h3><i class="fa-solid fa-user-gear feature-icon-green"></i> Cuentas No Premium</h3>
-                <p>Gestión sencilla de nombres de usuario para entrar a servidores offline rápidamente.</p>
+                <h3><i class="fa-solid fa-user-gear feature-icon-green"></i> Cuentas Premium y No Premium</h3>
+                <p>Inicio de sesión con Microsoft (cuentas premium) y cuentas offline para servidores no premium, con skins locales vía CustomSkinLoader.</p>
             </div>
         </div>
 
@@ -85,7 +87,7 @@
                     <a href="https://github.com/SuzuKurai/KuraiLauncher" target="_blank" class="btn-download-action available">
                         <i class="fa-brands fa-github"></i> <span>Repositorio de GitHub</span>
                     </a>
-                    <a href="#" class="btn-download-action social-discord">
+                    <a href="./social/discord/" class="btn-download-action social-discord">
                         <i class="fa-brands fa-discord"></i> <span>Servidor de Discord</span>
                     </a>
                 </div>
@@ -95,7 +97,7 @@
     </main>
 
     <footer class="changelog-footer">
-        <p>&copy; 2026 Kurai Launcher. Desarrollado con tecnología Electron. | <a href="privacy.html" style="color: var(--text-muted); text-decoration: none;">Política de Privacidad</a></p>
+        <p>&copy; 2026 Kurai Launcher. Desarrollado con Rust + Tauri. | <a href="./privacy/" style="color: var(--text-muted); text-decoration: none;">Política de Privacidad</a></p>
     </footer>
 
     <script src="script.js"></script>

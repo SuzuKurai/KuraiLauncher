@@ -48,50 +48,27 @@ document.addEventListener('DOMContentLoaded', () => {
                 continue;
             }
 
-            // EXTRAER EL TAG DEL ENLACE (Ej: "v0.0.1-beta.3")
-            // Convertimos la URL interna de verificación a una consulta directa sobre los assets/archivos
-            // Si el tag tiene la estructura clásica, apuntamos al .exe que genera GitHub al compilar.
+            // Extraer el tag del enlace (Ej: "v1.0.2")
             const parts = targetUrl.split('/tag/');
             const tag = parts.length > 1 ? parts[1] : '';
-            
-            // Generamos un enlace de validación al ejecutable oficial que DEBE existir en los servidores de GitHub.
-            // Si la release no existe, el binario descarga dará un 404 rotundo e infalible.
-            const urlVerificacionBinario = `https://github.com/SuzuKurai/KuraiLauncher/releases/download/${tag}/KuraiLauncher_Setup.exe`;
 
             try {
-                // Hacemos la consulta al servidor de descargas (da 404 real si la release o el archivo no existen)
-                const response = await fetch(urlVerificacionBinario, { method: 'HEAD' });
-
-                if (response.status === 404) {
+                // Consultamos la API: la release existe si responde OK.
+                const apiResponse = await fetch(`https://api.github.com/repos/SuzuKurai/KuraiLauncher/releases/tags/${tag}`);
+                if (!apiResponse.ok) {
                     configurarBotonEnEspera(btn, textSpan, icon);
-                } else {
-                    // Si responde cualquier otra cosa válida, la release está lista
-                    configurarBotonDisponible(btn, textSpan, icon, targetUrl);
+                    continue;
                 }
+                const release = await apiResponse.json();
+                // Enlazar directamente al instalador si la release trae assets
+                // (Tauri/NSIS: KuraiLauncher_<ver>_x64-setup.exe; antes: KuraiLauncher_Setup.exe)
+                const setupAsset = (release.assets || []).find(a =>
+                    a.name.toLowerCase().includes('setup') || a.name.toLowerCase().endsWith('.exe'));
+                const url = setupAsset ? setupAsset.browser_download_url : targetUrl;
+                configurarBotonDisponible(btn, textSpan, icon, url);
             } catch (error) {
-                // Plan de respaldo por si HEAD tiene restricciones en el entorno local
-                try {
-                    const responseGet = await fetch(urlVerificacionBinario);
-                    if (responseGet.status === 404) {
-                        configurarBotonEnEspera(btn, textSpan, icon);
-                    } else {
-                        configurarBotonDisponible(btn, textSpan, icon, targetUrl);
-                    }
-                } catch(e) {
-                    // Si hay un bloqueo estricto de CORS que impida leer los binarios, 
-                    // consultamos la API de GitHub para verificar el tag de manera segura sin salir de la web
-                    try {
-                        const apiResponse = await fetch(`https://api.github.com/repos/SuzuKurai/KuraiLauncher/releases/tags/${tag}`);
-                        if (apiResponse.ok) {
-                            configurarBotonDisponible(btn, textSpan, icon, targetUrl);
-                        } else {
-                            configurarBotonEnEspera(btn, textSpan, icon);
-                        }
-                    } catch(apiErr) {
-                        // En caso de fallo absoluto de red total, permitimos el clic por defecto
-                        configurarBotonDisponible(btn, textSpan, icon, targetUrl);
-                    }
-                }
+                // Sin red / fallo de la API: permitir el clic a la página de la release
+                configurarBotonDisponible(btn, textSpan, icon, targetUrl);
             }
         }
     }
@@ -103,12 +80,7 @@ document.addEventListener('DOMContentLoaded', () => {
         
         btn.onclick = (e) => {
             e.preventDefault();
-            if (typeof require !== 'undefined') {
-                const { shell } = require('electron');
-                shell.openExternal(url);
-            } else {
-                window.open(url, '_blank');
-            }
+            window.open(url, '_blank');
         };
     }
 

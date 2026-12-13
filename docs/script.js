@@ -136,11 +136,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
             // Buscador inteligente dentro de los binarios adjuntos (Assets) que subes a GitHub
             const setupAsset = release.assets.find(asset => asset.name.toLowerCase().includes('setup'));
-            const portableAsset = release.assets.find(asset => asset.name.toLowerCase().includes('portable'));
 
             // Si aún no has subido ejecutables compilados, el botón redirige de manera segura a la release en GitHub
             const setupUrl = setupAsset ? setupAsset.browser_download_url : release.html_url;
-            const portableUrl = portableAsset ? portableAsset.browser_download_url : release.html_url;
 
             // Inyectamos la estructura respetando estrictamente tus clases css y variables de color nativas
             heroContainer.innerHTML = `
@@ -153,32 +151,20 @@ document.addEventListener('DOMContentLoaded', () => {
                         <div class="hero-specs">
                             <span><i class="fa-solid fa-calendar-days"></i> Lanzamiento: <strong>${fechaPublicacion}</strong></span>
                             <span><i class="fa-solid fa-microchip"></i> Arquitectura: <strong>x64 bits</strong></span>
-                            <span><i class="fa-solid fa-code-branch"></i> Entorno: <strong>Electron</strong></span>
+                            <span><i class="fa-solid fa-code-branch"></i> Entorno: <strong>Rust + Tauri</strong></span>
                         </div>
                     </div>
                     <div class="hero-action-zone">
                         <a href="${setupUrl}" class="btn-download-action available" style="margin-top:0;">
                             <i class="fa-solid fa-download"></i> <span>Descargar (.exe)</span>
                         </a>
-                        <a href="${portableUrl}" class="btn-download-action btn-portable-fallback" style="margin-top:0; background-color: var(--bg-sidebar); color: var(--text-main); border: 1px solid #2a2a38;">
-                            <i class="fa-solid fa-box-archive"></i> Versión Portable
+                        <a href="${release.html_url}" target="_blank" class="btn-download-action" style="margin-top:0; background-color: var(--bg-sidebar); color: var(--text-main); border: 1px solid #2a2a38;">
+                            <i class="fa-solid fa-box-open"></i> Otras plataformas
                         </a>
                     </div>
                 </div>
             `;
 
-            // Vincular soporte nativo para entornos de ejecución de Electron o Navegadores de escritorio convencionales
-            const actionButtons = heroContainer.querySelectorAll('.btn-download-action');
-            actionButtons.forEach(btn => {
-                const targetUrl = btn.getAttribute('href');
-                btn.addEventListener('click', (e) => {
-                    if (typeof require !== 'undefined') {
-                        e.preventDefault();
-                        const { shell } = require('electron');
-                        shell.openExternal(targetUrl);
-                    }
-                });
-            });
         }
 
         // Limpiador básico para recortar textos excesivamente largos del patch-note en la tarjeta Hero
