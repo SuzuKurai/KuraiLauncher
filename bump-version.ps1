@@ -27,6 +27,13 @@ $cargoTomlPath = 'src-tauri\Cargo.toml'
 $tauriConfPath = 'src-tauri\tauri.conf.json'
 $versionJsonPath = 'version.json'
 
+# Escribir UTF-8 SIN BOM: Set-Content -Encoding utf8 en PS 5.1 anade BOM,
+# y el parser JSON de Tauri lo rechaza ("expected value at line 1 column 1")
+function Write-Utf8NoBom([string]$Path, [string]$Text) {
+    $enc = New-Object System.Text.UTF8Encoding($false)
+    [System.IO.File]::WriteAllText((Resolve-Path -LiteralPath $Path).Path, $Text, $enc)
+}
+
 # Version actual (desde Cargo.toml, la fuente que usa la app en runtime)
 $cargoTxt = Get-Content -LiteralPath $cargoTomlPath -Raw -Encoding utf8
 if ($cargoTxt -notmatch '(?m)^version\s*=\s*"([^"]+)"') {
@@ -57,7 +64,7 @@ Write-Host "Cambiando version: $actual -> $Version" -ForegroundColor Cyan
 
 # 1) Cargo.toml (solo la PRIMERA linea version = "..." del paquete)
 $cargoTxt = $cargoTxt -replace '(?m)^version\s*=\s*"[^"]+"', "version = `"$Version`""
-Set-Content -LiteralPath $cargoTomlPath -Value $cargoTxt -Encoding utf8 -NoNewline
+Write-Utf8NoBom $cargoTomlPath $cargoTxt
 
 # 2) tauri.conf.json (campo superior "version" del JSON)
 $confTxt = Get-Content -LiteralPath $tauriConfPath -Raw -Encoding utf8
@@ -66,14 +73,14 @@ if ($confTxt -notmatch '"version"\s*:\s*"[^"]+"') {
     exit 1
 }
 $confTxt = $confTxt -replace '"version"\s*:\s*"[^"]+"', "`"version`": `"$Version`""
-Set-Content -LiteralPath $tauriConfPath -Value $confTxt -Encoding utf8 -NoNewline
+Write-Utf8NoBom $tauriConfPath $confTxt
 # ts sanity: el JSON debe seguir siendo valido
 $null = Get-Content -LiteralPath $tauriConfPath -Raw -Encoding utf8 | ConvertFrom-Json
 
 # 3) version.json (raiz del repo)
 $verTxt = Get-Content -LiteralPath $versionJsonPath -Raw -Encoding utf8
 $verTxt = $verTxt -replace '"version"\s*:\s*"[^"]+"', "`"version`": `"$Version`""
-Set-Content -LiteralPath $versionJsonPath -Value $verTxt -Encoding utf8 -NoNewline
+Write-Utf8NoBom $versionJsonPath $verTxt
 $null = Get-Content -LiteralPath $versionJsonPath -Raw -Encoding utf8 | ConvertFrom-Json
 
 Write-Host "`nVersion actualizada a $Version en:" -ForegroundColor Green

@@ -42,6 +42,28 @@
     </header>
 
     <main class="changelog-container">
+        <section class="version-block" data-version="v1.0.3">
+            <div class="version-sidebar">
+                <div class="version-tag">v1.0.3</div>
+                <time class="version-date">14 de Diciembre, 2026</time>
+                <span class="badge badge-major">Lanzamiento</span>
+                    <button class="btn-download-action" data-target-url="https://github.com/SuzuKurai/KuraiLauncher/releases/tag/v1.0.3">
+                    <i class="fa-solid fa-download"></i> <span>Detectando...</span>
+                </button>
+            </div>
+            <div class="version-content">
+                <h2>Adiós, terminal</h2>
+                <p class="version-summary">Pequeño arreglo de pulido: el launcher ya no abre una ventana de terminal al iniciarse.</p>
+
+                <ul class="change-list">
+                    <li class="change-item type-bug">
+                        <span class="change-icon"><i class="fa-solid fa-bug"></i></span>
+                        <div class="change-text"><strong>Corregido: terminal visible al abrir</strong> El ejecutable se compilaba como aplicación de consola y abría una ventana de terminal (con los logs de Discord RPC) junto al launcher. Ahora usa el subsistema gráfico de Windows y no se abre ninguna terminal; en desarrollo la consola sigue visible para depurar.</div>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
         <section class="version-block" data-version="v1.0.2">
             <div class="version-sidebar">
                 <div class="version-tag">v1.0.2</div>

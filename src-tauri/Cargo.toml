@@ -1,6 +1,6 @@
 [package]
 name = "kurai-launcher"
-version = "1.0.2"
+version = "1.0.3"
 description = "Kurai Launcher — lanzador de Minecraft ligero (Rust + Tauri)"
 authors = ["SuzuKurai"]
 edition = "2021"

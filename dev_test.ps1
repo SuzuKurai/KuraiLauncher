@@ -86,9 +86,13 @@ function Invoke-Modo([string]$m) {
         }
         'build' {
             Assert-Cargo; Assert-TauriCli
-            $null = Invoke-Cargo -Argumentos @('tauri', 'build') -Titulo 'Build release'
-            $setup = Get-ChildItem -Path 'src-tauri\target\release\bundle\nsis\*-setup.exe' -ErrorAction SilentlyContinue | Select-Object -First 1
-            if ($setup) { Write-Host "`nInstalador: $($setup.FullName)" -ForegroundColor Green }
+            $ok = Invoke-Cargo -Argumentos @('tauri', 'build') -Titulo 'Build release'
+            if ($ok) {
+                $setup = Get-ChildItem -Path 'src-tauri\target\release\bundle\nsis\*-setup.exe' | Sort-Object LastWriteTime -Descending | Select-Object -First 1
+                if ($setup) { Write-Host "`nInstalador: $($setup.FullName)" -ForegroundColor Green }
+            } else {
+                Write-Host "`nEl build FALLO: no se genero instalador nuevo (el anterior, si existe, es de una version vieja)." -ForegroundColor Red
+            }
         }
     }
 }

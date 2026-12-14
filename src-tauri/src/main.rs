@@ -2,6 +2,10 @@
 //! Sustituye al proceso principal de Electron: comandos IPC = comandos
 //! Tauri, ventanas = ventanas del sistema, sin Node ni Chromium embebido.
 
+// Subsistema grafico en release: sin ventana de consola/terminal al abrir
+// (en desarrollo se mantiene la consola para ver los logs de cargo).
+#![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
+
 mod auth;
 mod data;
 mod discord;
