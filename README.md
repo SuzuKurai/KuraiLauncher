@@ -9,19 +9,32 @@ Lanzador de Minecraft **reescrito en Rust** con [Tauri](https://tauri.app): sin 
 *   **Código abierto.**
 
 ## 🛠️ Compilar tu propia build
-Prerrequisitos: [Rust](https://www.rust-lang.org/tools/install) (stable), el CLI de Tauri y, en Windows, el runtime de WebView2 (ya viene con Windows 10/11) y las Build Tools de Visual Studio.
+Prerrequisitos: [Rust](https://www.rust-lang.org/tools/install) (stable, toolchain MSVC), [Node.js](https://nodejs.org) LTS (solo para traer el CLI de Tauri precompilado desde npm) y, en Windows, el runtime de WebView2 (ya viene con Windows 10/11) y las Build Tools de Visual Studio con C++.
+
+> ⚠️ En Windows Rust necesita `link.exe` (el linker de MSVC). Si al compilar ves `error: linker 'link.exe' not found`, no tienes instaladas las Build Tools: **VS Code no vale**, es un producto distinto. Instala el workload de C++ con:
+>
+> ```powershell
+> winget install --id Microsoft.VisualStudio.2022.BuildTools --exact --source winget --override "--add Microsoft.VisualStudio.Workload.VCTools --add Microsoft.VisualStudio.Component.VC.Tools.x86.x64 --includeRecommended --quiet --wait --norestart"
+> ```
+>
+> O en el instalador gráfico de Build Tools marca **«Desarrollo de escritorio con C++»**. El script `probar.bat` / `dev_test.ps1` detecta este caso y ofrece instalarlo por ti (y carga `vcvars64` para que `rustc` encuentre el linker en esa misma sesión).
 
 ```bash
 git clone https://github.com/SuzuKurai/KuraiLauncher.git
 cd KuraiLauncher
 
+# Instala el Tauri CLI precompilado (NO uses 'cargo install tauri-cli':
+# compilarlo desde fuentes tarda varios minutos y necesita el mismo link.exe)
+npm install
+
 # Desarrollo
-cargo install tauri-cli --version "^2"
-cargo tauri dev
+npx tauri dev
 
 # Build release (instalador NSIS en Windows)
-cargo tauri build
+npx tauri build
 ```
+
+O usa el menú interactivo `probar.bat` (dev / tests / build release).
 
 Sin el CLI también puedes compilar solo el binario con `cargo build --release --manifest-path src-tauri/Cargo.toml`.
 
